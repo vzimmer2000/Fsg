@@ -1,0 +1,15 @@
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\bin\Release\net10.0\GeradorProvas.Aplicacao.deps.json
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\bin\Release\net10.0\GeradorProvas.Aplicacao.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\bin\Release\net10.0\GeradorProvas.Aplicacao.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\bin\Release\net10.0\GeradorProvas.Dominio.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\bin\Release\net10.0\GeradorProvas.Dominio.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.csproj.AssemblyReference.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.GeneratedMSBuildEditorConfig.editorconfig
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.AssemblyInfoInputs.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.AssemblyInfo.cs
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.csproj.CoreCompileInputs.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorP.2573A7A8.Up2Date
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\refint\GeradorProvas.Aplicacao.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\GeradorProvas.Aplicacao.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Aplicacao\obj\Release\net10.0\ref\GeradorProvas.Aplicacao.dll

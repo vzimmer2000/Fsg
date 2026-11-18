@@ -1,0 +1,17 @@
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Infraestrutura.deps.json
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Infraestrutura.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Infraestrutura.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Aplicacao.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Dominio.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Aplicacao.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\bin\Release\net10.0\GeradorProvas.Dominio.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.csproj.AssemblyReference.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.GeneratedMSBuildEditorConfig.editorconfig
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.AssemblyInfoInputs.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.AssemblyInfo.cs
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.csproj.CoreCompileInputs.cache
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorP.0977A9E6.Up2Date
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\refint\GeradorProvas.Infraestrutura.dll
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\GeradorProvas.Infraestrutura.pdb
+D:\Documentos\Fsg\ProgramacaoOrientadaObjetos\GeradorProvas\GeradorProvas.Infraestrutura\obj\Release\net10.0\ref\GeradorProvas.Infraestrutura.dll

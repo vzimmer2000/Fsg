@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "GeradorProvas.Aplicacao/1.0.0": {
+        "dependencies": {
+          "GeradorProvas.Dominio": "1.0.0"
+        },
+        "runtime": {
+          "GeradorProvas.Aplicacao.dll": {}
+        }
+      },
+      "GeradorProvas.Dominio/1.0.0": {
+        "runtime": {
+          "GeradorProvas.Dominio.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "GeradorProvas.Aplicacao/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "GeradorProvas.Dominio/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

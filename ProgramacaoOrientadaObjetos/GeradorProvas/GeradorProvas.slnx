@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GeradorProvas.Aplicacao/GeradorProvas.Aplicacao.csproj" />
+  <Project Path="GeradorProvas.Apresentacao/GeradorProvas.Apresentacao.csproj" />
+  <Project Path="GeradorProvas.Dominio/GeradorProvas.Dominio.csproj" />
+  <Project Path="GeradorProvas.Infraestrutura/GeradorProvas.Infraestrutura.csproj" />
+</Solution>

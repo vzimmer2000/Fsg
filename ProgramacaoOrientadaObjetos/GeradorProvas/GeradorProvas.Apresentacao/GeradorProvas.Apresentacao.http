@@ -1,0 +1,436 @@
+### Abaixo estão os testes Http para criar as questões, consultar as questões e gerar provas.
+### Existem 10 questões para cadastrar, após o cadastro é possível gerar uma prova com as 10 questões, também é possível 
+### Visuaizar as questões individualmente, basta trocar qustão id por outro valor dentro das 10(considerando uma execução apenas 
+##  abaixo com o respectivo para a consulta.
+
+@baseUrl = http://localhost:5161
+@questaoId = 1
+@provaId = 1
+
+### Cadastrar questão 1
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Encapsulamento",
+  "enunciado": "Qual é a finalidade do encapsulamento?",
+  "alternativas": [
+    {
+      "texto": "Criar Interfaces para acessar o backend",
+      "correta": false
+    },
+    {
+      "texto": "Expor todos os campos publicamente.",
+      "correta": false
+    },
+    {
+      "texto": "Proteger o estado do objeto.",
+      "correta": true
+    },
+    {
+      "texto": "Encapsular as classes para o frontend ter acesso simplificado",
+      "correta": false
+    },
+    {
+      "texto": "Proteger o estado da classe pai",
+      "correta": false
+    }
+  ]
+}
+
+### Cadastrar questão 2 
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio trata de uma única responsabilidade?",
+  "alternativas": [
+    {
+      "texto": "SRP",
+      "correta": true
+    },
+    {
+      "texto": "DIP",
+      "correta": false
+    },
+    {
+      "texto":"Liskov Substitution",
+      "correta": false
+    },
+    {
+      "texto":"OCP",
+      "corret":"false"
+    },
+    {
+      "texto":"ISP",
+      "correct":"false"
+    }
+  ]
+}
+
+### Cadastrar questão 3
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio orienta depender de abstrações?",
+  "alternativas": [
+    {
+      "texto": "SRP",
+      "correta": false
+    },
+    {
+      "texto": "DIP",
+      "correta": true
+    },
+    {
+      "texto":"Liskov Substitution",
+      "correta": false
+    },
+    {
+      "texto":"OCP",
+      "correta":false
+    },
+    {
+      "texto":"ISP",
+      "correta":  false
+    }
+  ]
+}
+### Cadastrar questão 4
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "O princípio da inversão de dependência (DIP) estabelece que módulos de alto nível não devem depender de módulos de baixo nível",
+   "alternativas": [
+    {
+      "texto": "VERDADEIRO",
+      "correta": false
+    },
+    {
+      "texto": "FALSO",
+      "correta": true
+    }
+  ]
+}
+
+### Cadastrar questão 5
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "poo II",
+  "conteudo": "SOLID",
+  "enunciado": "'Aberto para Extensão, fechado para Modificação', define qual princípio?",
+  "alternativas":[
+    {
+  "texto":"ISP",
+  "correta": false
+    },
+        {
+  "texto":"DIP",
+  "correta":false
+    },
+        {
+  "texto":"SRP",
+  "correta": false
+    },
+        {
+  "texto":"Liskov Substitution",
+  "correta": false
+    },
+        {
+  "texto":"OCP",
+  "correta": true
+    }
+  ]
+}
+### Cadastrar questão 6
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina" : "POO II",
+  "conteudo": "DESIGN PATTERNS",
+  "enunciado": "O Padrão Facade consiste em:",
+  "alternativas":[
+    {
+  "texto":"Fornecer um único ojeto para ompartilhar memória",
+  "correta": false
+    },
+        {
+  "texto":"Auxiliar a construir classes a partir de abstrações ",
+  "correta": false
+    },
+        {
+  "texto":"Fornecer uma interface Simplificada para um subsistema Complexo ",
+  "correta": true
+    },
+        {
+  "texto":"Cria uma única instância de uma classe em toda a execução do programa",
+  "correta": false
+    },
+        {
+  "texto":"Fornece Uma maneira de adaptar uma clase ou interface para funcionar com código legado",
+  "correta": false
+    }
+  ]
+}
+### Cadastrar questão 7
+
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina" : "POO II",
+  "conteudo": "DESIGN PATTERNS",
+  "enunciado": " padrão de projeto estrutural que permite a você colocar mais objetos na quantidade de RAM disponível ao compartilhar partes comuns de estado entre os múltiplos objetos ao invés de manter todos os dados em cada objeto.",
+  "alternativas":[
+    {
+  "texto":"Facade",
+  "correta": false
+    },
+    {
+  "texto":"Adapter",
+  "correta": false
+    },
+    {
+  "texto":"Decorator",
+  "correta": false
+    },
+    {
+  "texto":"Flyweight",
+  "correta": true
+    },
+    {
+  "texto":"Bridge",
+  "correta": false
+    }
+  ]
+}
+### Cadastrar questão 8
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina" : "POO II",
+  "conteudo": "DESIGN PATTERNS",
+  "enunciado": "Padrão de projeto estrutural que permite objetos com interfaces incompatíveis colaborarem entre si.",
+  "alternativas":[
+    {
+  "texto":"Bridge",
+  "correta": false
+    },
+        {
+  "texto":"Facade",
+  "correta": false
+    },
+        {
+  "texto":"Flyweight",
+  "correta": false
+    },
+        {
+  "texto":"Adapter",
+  "correta": true
+    },
+        {
+  "texto":"Decorator",
+  "correta": false
+    }
+  ]
+}
+### Cadastrar Questão 9
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina" : "POO II",
+  "conteudo": "DESIGN PATTERNS",
+  "enunciado": "Padrão criacional de projeto que fornece uma interface para criar objetos em uma superclasse, mas permite que as subclasses alterem o tipo de objetos que serão criados.",
+  "alternativas":[
+    {
+  "texto":"Factory Method",
+  "correta": true
+    },
+        {
+  "texto":"Singleton",
+  "correta": false
+    },
+        {
+  "texto":"Abstract Factory",
+  "correta": false
+    },
+        {
+  "texto":"Builder",
+  "correta": false
+    },
+        {
+  "texto":"Prototype",
+  "correta": false
+    }
+  ]
+}
+
+### Cadastrar questão 10
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "DESIGN PATTERNS",
+  "enunciado": "O '_______' é um padrão de projeto comportamental que permite que você defina uma família de algoritmos coloque-os em classes separadas e faça os objetos deles intercambiáveis",
+  "alternativas":[
+    {
+    "texto":"Chain Of Responsibility",
+    "correta": false
+    },
+    {
+    "texto":"Strategy",
+    "correta": true
+    },
+    {
+    "texto":"Observer",
+    "correta": false
+    },
+    {
+    "texto":"Iterator",
+    "correta": false
+    },
+    {
+    "texto":"Memento",
+    "correta": false
+    }
+  ]
+}
+
+### Consultar uma questão — esperado 200
+GET {{baseUrl}}/questoes/{{questaoId}}
+
+###  Listar questões da disciplina — esperado 200
+GET {{baseUrl}}/questoes?disciplina=POO%20II
+
+###  Filtrar questões por conteúdo — esperado 200
+GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=DESIGN PATTERNS
+
+###  Filtro sem resultados — esperado 200 com []
+GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=ConteudoInexistente
+
+### Gerar uma prova — esperado 201
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Encapsulamento","DESIGN PATTERNS"],
+  "numeroQuestoes": 10
+}
+
+###  Consultar a prova gerada — esperado 200
+GET {{baseUrl}}/provas/{{provaId}}
+
+###  Cadastro com duas alternativas corretas — esperado 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida para testar a validação.",
+  "alternativas": [
+    {
+      "texto": "Alternativa A",
+      "correta": true
+    },
+    {
+      "texto": "Alternativa B",
+      "correta": true
+    }
+  ]
+}
+
+###  Listagem sem disciplina — esperado 400
+GET {{baseUrl}}/questoes
+
+###  Questão inexistente — esperado 404
+GET {{baseUrl}}/questoes/999999
+
+###  Quantidade inválida — esperado 400
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação inválida",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID"],
+  "numeroQuestoes": 0
+}
+
+###  Questões insuficientes — esperado 422
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação sem questões suficientes",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID"],
+  "numeroQuestoes": 12
+}
+
+###  Prova inexistente — esperado 404
+GET {{baseUrl}}/provas/999999
+
+###  Questão com uma alternativa — esperado 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio trata de uma única responsabilidade?",
+  "alternativas": [
+    {
+      "texto": "SRP",
+      "correta": true
+    }
+  ]
+}
+
+###  Questão sem resposta correta esperado 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio trata de uma única responsabilidade?",
+  "alternativas": [
+    {
+      "texto": "SRP",
+      "correta": false
+    },
+    {
+      "texto": "DIP",
+      "correta": false
+    }
+  ]
+}
+
+###  Prova sem conteúdos — esperado 400
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação inválida",
+  "disciplina": "POO II",
+  "conteudos": [],
+  "numeroQuestoes": 2
+}

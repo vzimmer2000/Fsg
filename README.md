@@ -25,42 +25,6 @@
 | GeradorProvas.Infraestrutura | Repositórios em memória e embaralhamento    |
 | GeradorProvas.Apresentacao   | Controllers e configuração da aplicação     |
 
-# CRIAÇÃO DA ESTRUTURA
-
-### Foram utilizados comandos no powershell no terminal do VS Code
-
-```powershell
-
-mkdir GeradorProvas
-cd GeradorProvas
-
-dotnet new sln -n GeradorProvas
-
-dotnet new classlib -n GeradorProvas.Dominio -f net10.0
-dotnet new classlib -n GeradorProvas.Aplicacao -f net10.0
-dotnet new classlib -n GeradorProvas.Infraestrutura -f net10.0
-dotnet new webapi -n GeradorProvas.Apresentacao -f net10.0 --use-controllers
-
-dotnet sln add GeradorProvas.Dominio
-dotnet sln add GeradorProvas.Aplicacao
-dotnet sln add GeradorProvas.Infraestrutura
-dotnet sln add GeradorProvas.Apresentacao
-```
-
-### PARA ADICIONAR AS REFERÊNCIAS:
-
-```powershell
-dotnet add GeradorProvas.Aplicacao reference GeradorProvas.Dominio
-
-dotnet add GeradorProvas.Infraestrutura reference GeradorProvas.Dominio
-dotnet add GeradorProvas.Infraestrutura reference GeradorProvas.Aplicacao
-
-dotnet add GeradorProvas.Apresentacao reference GeradorProvas.Aplicacao
-dotnet add GeradorProvas.Apresentacao reference GeradorProvas.Infraestrutura
-
-dotnet build
-```
-
 ## Como executar
 
 ### É necessário ter o SDK do .NET 10 instalado.

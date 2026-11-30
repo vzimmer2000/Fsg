@@ -62,11 +62,11 @@ Content-Type: application/json
     },
     {
       "texto":"OCP",
-      "corret":"false"
+      "correta": false
     },
     {
       "texto":"ISP",
-      "correct":"false"
+      "correta": false
     }
   ]
 }
@@ -318,7 +318,7 @@ GET {{baseUrl}}/questoes/{{questaoId}}
 GET {{baseUrl}}/questoes?disciplina=POO%20II
 
 ###  Filtrar questões por conteúdo — esperado 200
-GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=DESIGN PATTERNS
+GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=DESIGN%20PATTERNS
 
 ###  Filtro sem resultados — esperado 200 com []
 GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=ConteudoInexistente
@@ -331,7 +331,7 @@ Content-Type: application/json
   "nome": "Avaliação A1",
   "disciplina": "POO II",
   "conteudos": ["SOLID", "Encapsulamento","DESIGN PATTERNS"],
-  "numeroQuestoes": 10
+  "numeroQuestoes": 5
 }
 
 ###  Consultar a prova gerada — esperado 200
@@ -374,19 +374,8 @@ Content-Type: application/json
   "numeroQuestoes": 0
 }
 
-###  Questões insuficientes — esperado 422
-POST {{baseUrl}}/provas
-Content-Type: application/json
-
-{
-  "nome": "Avaliação sem questões suficientes",
-  "disciplina": "POO II",
-  "conteudos": ["SOLID"],
-  "numeroQuestoes": 12
-}
-
 ###  Prova inexistente — esperado 404
-GET {{baseUrl}}/provas/999999
+GET {{baseUrl}}/provas/9099987978
 
 ###  Questão com uma alternativa — esperado 400
 POST {{baseUrl}}/questoes
@@ -433,4 +422,15 @@ Content-Type: application/json
   "disciplina": "POO II",
   "conteudos": [],
   "numeroQuestoes": 2
+}
+
+###  Questões insuficientes — esperado 422
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação sem questões suficientes",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID"],
+  "numeroQuestoes": 12
 }

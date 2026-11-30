@@ -17,7 +17,12 @@ public class EmbaralhadorAleatorio : IEmbaralhador
     {
         ArgumentNullException.ThrowIfNull(itens);
 
-        var lista = itens.ToList();
+        var lista = new List<T>();
+
+        foreach (var item in itens)
+        {
+            lista.Add(item);
+        }
 
         for (int i = lista.Count - 1; i > 0; i--)
         {

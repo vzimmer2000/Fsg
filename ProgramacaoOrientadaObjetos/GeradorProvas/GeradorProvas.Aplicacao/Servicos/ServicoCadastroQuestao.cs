@@ -26,18 +26,21 @@ public class ServicoCadastroQuestao
                 nameof(dto));
         }
 
-        if (dto.Alternativas.Any(alternativa => alternativa is null))
-        {
-            throw new ArgumentException(
-                "A lista não pode conter alternativas nulas.",
-                nameof(dto));
-        }
+        var alternativas = new List<Alternativa>();
 
-        var alternativas = dto.Alternativas
-            .Select(alternativa => new Alternativa(
+        foreach (var alternativa in dto.Alternativas)
+        {
+            if (alternativa is null)
+            {
+                throw new ArgumentException(
+                    "A lista não pode conter alternativas nulas.",
+                    nameof(dto));
+            }
+
+            alternativas.Add(new Alternativa(
                 alternativa.Texto,
-                alternativa.Correta))
-            .ToList();
+                alternativa.Correta));
+        }
 
         var id = _repositorio.ObterProximoId();
 

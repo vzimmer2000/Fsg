@@ -19,60 +19,79 @@ public class Questao
     {
         if (id <= 0)
         {
-            throw new ArgumentException(
-                "O identificador não pode ser menor ou igual a zero!",
-                nameof(id));
+            throw new RegraNegocioException(
+              "O identificador não pode ser menor ou igual a zero!"
+            );
         }
 
         if (string.IsNullOrWhiteSpace(disciplina))
         {
-            throw new ArgumentException(
-                "A disciplina é obrigatória.",
-                nameof(disciplina));
+            throw new RegraNegocioException(
+                "A disciplina é obrigatória."
+                );
+
         }
 
         if (string.IsNullOrWhiteSpace(conteudo))
         {
-            throw new ArgumentException(
-                "O conteúdo é obrigatório.",
-                nameof(conteudo));
+            throw new RegraNegocioException(
+                "O conteúdo é obrigatório."
+
+            );
+
         }
 
         if (string.IsNullOrWhiteSpace(enunciado))
         {
-            throw new ArgumentException(
-                "O enunciado é obrigatório.",
-                nameof(enunciado));
+            throw new RegraNegocioException(
+                "O enunciado é obrigatório."
+            );
         }
 
         if (alternativas is null)
         {
-            throw new ArgumentException(
-                "As alternativas são obrigatórias.",
-                nameof(alternativas));
+            throw new RegraNegocioException(
+                "As alternativas são obrigatórias."
+            );
+
         }
 
-        var listaAlternativas = alternativas.ToList();
+        var listaAlternativas = new List<Alternativa>();
+
+        foreach (var alternativa in alternativas)
+        {
+            listaAlternativas.Add(alternativa);
+        }
 
         if (listaAlternativas.Count < 2 || listaAlternativas.Count > 5)
         {
-            throw new ArgumentException(
-                "A questão deve ter de 2 a 5 alternativas.",
-                nameof(alternativas));
+            throw new RegraNegocioException(
+                "A questão deve ter de 2 a 5 alternativas."
+            );
         }
 
-        if (listaAlternativas.Any(alternativa => alternativa is null))
+        var quantidadeCorretas = 0;
+
+        foreach (var alternativa in listaAlternativas)
         {
-            throw new ArgumentException(
-                "A questão não pode conter alternativas nulas.",
-                nameof(alternativas));
+            if (alternativa is null)
+            {
+                throw new RegraNegocioException(
+                    "A questão não pode conter alternativas nulas."
+                );
+            }
+
+            if (alternativa.Correta)
+            {
+                quantidadeCorretas++;
+            }
         }
 
-        if (listaAlternativas.Count(alternativa => alternativa.Correta) != 1)
+        if (quantidadeCorretas != 1)
         {
-            throw new ArgumentException(
-                "A questão deve ter exatamente uma alternativa correta.",
-                nameof(alternativas));
+            throw new RegraNegocioException(
+                "A questão deve ter exatamente uma alternativa correta."
+            );
         }
 
         Id = id;

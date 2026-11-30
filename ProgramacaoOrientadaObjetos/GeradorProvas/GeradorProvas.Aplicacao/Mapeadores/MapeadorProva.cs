@@ -9,29 +9,33 @@ public static class MapeadorProva
     {
         ArgumentNullException.ThrowIfNull(prova);
 
-        var questoesDto = prova.Questoes
-            .Select((questao, indiceQuestao) =>
-            {
-                var alternativasDto = questao.Alternativas
-                    .Select((alternativa, indiceAlternativa) =>
-                        new AlternativaDto(
-                            ((char)('A' + indiceAlternativa)).ToString(),
-                            alternativa.Texto))
-                    .ToList()
-                    .AsReadOnly();
+        var questoesDto = new List<QuestaoProvaDto>();
+        var indiceQuestao = 0;
 
-                return new QuestaoProvaDto(
-                    indiceQuestao + 1,
-                    questao.Enunciado,
-                    alternativasDto);
-            })
-            .ToList()
-            .AsReadOnly();
+        foreach (var questao in prova.Questoes)
+        {
+            var alternativasDto = new List<AlternativaDto>();
+            var indiceAlternativa = 0;
+
+            foreach (var alternativa in questao.Alternativas)
+            {
+                alternativasDto.Add(new AlternativaDto(
+                    ((char)('A' + indiceAlternativa)).ToString(),
+                    alternativa.Texto));
+                indiceAlternativa++;
+            }
+
+            questoesDto.Add(new QuestaoProvaDto(
+                indiceQuestao + 1,
+                questao.Enunciado,
+                alternativasDto.AsReadOnly()));
+            indiceQuestao++;
+        }
 
         return new ProvaDto(
             prova.Id,
             prova.Nome,
             prova.Disciplina,
-            questoesDto);
+            questoesDto.AsReadOnly());
     }
 }

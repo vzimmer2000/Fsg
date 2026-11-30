@@ -48,37 +48,44 @@ public class ServicoConsultaQuestao
             disciplina.Trim(),
             conteudoFiltro);
 
-        return questoes
-            .Select(questao => ParaDto(questao))
-            .ToList()
-            .AsReadOnly();
+        var questoesDto = new List<QuestaoDto>();
+
+        foreach (var questao in questoes)
+        {
+            questoesDto.Add(ParaDto(questao));
+        }
+
+        return questoesDto.AsReadOnly();
     }
 
     private static QuestaoDto ParaDto(Questao questao)
     {
-        var alternativasDto = questao.Alternativas
-            .Select((alternativa, indice) =>
-                new AlternativaDto(
-                    ((char)('A' + indice)).ToString(),
-                    alternativa.Texto))
-            .ToList()
-            .AsReadOnly();
+        var alternativasDto = new List<AlternativaDto>();
+        var letraCorreta = string.Empty;
+        var indice = 0;
 
-        var letraCorreta = questao.Alternativas
-            .Select((alternativa, indice) => new
+        foreach (var alternativa in questao.Alternativas)
+        {
+            var letra = ((char)('A' + indice)).ToString();
+
+            alternativasDto.Add(new AlternativaDto(
+                letra,
+                alternativa.Texto));
+
+            if (alternativa.Correta)
             {
-                Letra = ((char)('A' + indice)).ToString(),
-                Correta = alternativa.Correta
-            })
-            .Single(alternativa => alternativa.Correta)
-            .Letra;
+                letraCorreta = letra;
+            }
+
+            indice++;
+        }
 
         return new QuestaoDto(
             questao.Id,
             questao.Disciplina,
             questao.Conteudo,
             questao.Enunciado,
-            alternativasDto,
+            alternativasDto.AsReadOnly(),
             letraCorreta);
     }
 }

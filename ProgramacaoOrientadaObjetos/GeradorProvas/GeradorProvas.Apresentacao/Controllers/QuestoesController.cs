@@ -1,6 +1,7 @@
 using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Aplicacao.Dtos;
 using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Aplicacao.Excecoes;
 using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Aplicacao.Servicos;
+using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Dominio;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Apresentacao.Controllers;
@@ -33,6 +34,13 @@ public class QuestoesController : ControllerBase
                 new { id });
         }
         catch (ArgumentException excecao)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Dados inválidos para cadastrar a questão.",
+                detail: excecao.Message);
+        }
+        catch (RegraNegocioException excecao)
         {
             return Problem(
                 statusCode: StatusCodes.Status400BadRequest,

@@ -19,5 +19,4 @@ public interface IRepositorioQuestoes
         string disciplina,
         IReadOnlyList<string> conteudos
     );
-
 }

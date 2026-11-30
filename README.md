@@ -46,13 +46,13 @@ http://localhost:5161
 
 ## Endpoints
 
-| Método | Rota                                  | Finalidade                 |
-| ------ | ------------------------------------- | -------------------------- |
-| POST   | /questoes                             | Cadastrar uma questão      |
-| GET    | /questoes/{id}                        | Consultar uma questão      |
-| GET    | /questoes?disciplina=...&conteudo=... | Listar questões            |
-| POST   | /provas                               | Gerar uma prova            |
-| GET    | /provas/{id}                          | Consultar uma prova gerada |
+| Método | Rota                                  |Finalidade                 |
+| ------ | ------------------------------------- |-------------------------- |
+| POST   | /questoes                             | Cadastrar umaquestão      |
+| GET    | /questoes/{id}                        | Consultar umaquestão      |
+| GET    | /questoes?disciplina=...&conteudo=... | Listarquestões            |
+| POST   | /provas                               | Gerar umaprova            |
+| GET    | /provas/{id}                          | Consultar uma provagerada |
 
 Na listagem de questões, disciplina é obrigatória e conteúdo é opcional.
 
@@ -94,13 +94,11 @@ de SOLID na disciplina POO II. Repetir os cadastros altera essa condição.
 
 ## Respostas HTTP
 
-| Status | Significado                               |
-| ------ | ----------------------------------------- |
-| 200    | Consulta realizada com sucesso            |
-| 201    | Questão cadastrada ou prova gerada        |
-| 400    | Dados de entrada inválidos                |
-| 404    | Questão ou prova não encontrada           |
-| 422    | Questões insuficientes para gerar a prova |
+| 200     Consulta realizada com sucesso            
+| 201     Questão cadastrada ou prova gerada        
+| 400     Dados de entrada inválidos                
+| 404     Questão ou prova não encontrada           
+| 422     Questões insuficientes para gerar a prova 
 
 ## Armazenamento
 

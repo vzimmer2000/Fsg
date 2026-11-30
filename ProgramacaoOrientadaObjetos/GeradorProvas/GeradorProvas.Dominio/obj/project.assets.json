@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Documentos\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\GeradorProvas.Dominio.csproj",
+      "projectUniqueName": "D:\\Documentos\\V1_0\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\GeradorProvas.Dominio.csproj",
       "projectName": "GeradorProvas.Dominio",
-      "projectPath": "D:\\Documentos\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\GeradorProvas.Dominio.csproj",
+      "projectPath": "D:\\Documentos\\V1_0\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\GeradorProvas.Dominio.csproj",
       "packagesPath": "C:\\Users\\Vini\\.nuget\\packages\\",
-      "outputPath": "D:\\Documentos\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\obj\\",
+      "outputPath": "D:\\Documentos\\V1_0\\Fsg\\ProgramacaoOrientadaObjetos\\GeradorProvas\\GeradorProvas.Dominio\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Vini\\AppData\\Roaming\\NuGet\\NuGet.Config"

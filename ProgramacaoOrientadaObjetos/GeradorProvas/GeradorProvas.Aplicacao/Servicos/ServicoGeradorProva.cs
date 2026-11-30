@@ -50,12 +50,14 @@ public class ServicoGeradorProva
                 nameof(dto));
         }
 
-        if (dto.Conteudos.Any(conteudo =>
-            string.IsNullOrWhiteSpace(conteudo)))
+        foreach (var conteudo in dto.Conteudos)
         {
-            throw new ArgumentException(
-                "Os conteúdos não podem ser nulos ou vazios.",
-                nameof(dto));
+            if (string.IsNullOrWhiteSpace(conteudo))
+            {
+                throw new ArgumentException(
+                    "Os conteúdos não podem ser nulos ou vazios.",
+                    nameof(dto));
+            }
         }
 
         if (dto.NumeroQuestoes <= 0)
@@ -80,9 +82,12 @@ public class ServicoGeradorProva
         var questoesEmbaralhadas = _embaralhador
             .Embaralhar(questoesDisponiveis);
 
-        var questoesSelecionadas = questoesEmbaralhadas
-            .Take(dto.NumeroQuestoes)
-            .ToList();
+        var questoesSelecionadas = new List<Questao>(dto.NumeroQuestoes);
+
+        for (var indice = 0; indice < dto.NumeroQuestoes; indice++)
+        {
+            questoesSelecionadas.Add(questoesEmbaralhadas[indice]);
+        }
 
         var id = _repositorioProvas.ObterProximoId();
 

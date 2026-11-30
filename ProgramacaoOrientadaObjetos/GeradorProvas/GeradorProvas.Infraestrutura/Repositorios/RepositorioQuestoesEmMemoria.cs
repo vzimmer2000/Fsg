@@ -1,4 +1,4 @@
-
+using System.Collections.Generic;
 
 using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Aplicacao.Interfaces;
 using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Dominio;
@@ -8,43 +8,44 @@ namespace Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Infraestrutura.Repositor
 public class RepositorioQuestoesEmMemoria : IRepositorioQuestoes
 {
     private readonly List<Questao> _questoes = new();
-    private readonly object _sincronizacao = new();
     private int _ultimoId;
 
     public int ObterProximoId()
     {
-        lock (_sincronizacao)
-        {
-            _ultimoId++;
+        _ultimoId++;
 
-            return _ultimoId;
-        }
+        return _ultimoId;
     }
 
     public void Adicionar(Questao questao)
     {
         ArgumentNullException.ThrowIfNull(questao);
 
-        lock (_sincronizacao)
+        foreach (var item in _questoes)
         {
-            if (_questoes.Any(item => item.Id == questao.Id))
+            if (item.Id == questao.Id)
             {
                 throw new InvalidOperationException(
                     $"Já existe uma questão com ID {questao.Id}.");
             }
-
-            _questoes.Add(questao);
-
-            _ultimoId = Math.Max(_ultimoId, questao.Id);
         }
+
+        _questoes.Add(questao);
+
+        _ultimoId = Math.Max(_ultimoId, questao.Id);
     }
 
     public Questao? ObterPorId(int id)
     {
-        lock (_sincronizacao)
+        foreach (var questao in _questoes)
         {
-            return _questoes.FirstOrDefault(questao => questao.Id == id);
+            if (questao.Id == id)
+            {
+                return questao;
+            }
         }
+
+        return null;
     }
 
     public IReadOnlyList<Questao> Listar(
@@ -64,28 +65,35 @@ public class RepositorioQuestoesEmMemoria : IRepositorioQuestoes
             ? null
             : conteudo.Trim();
 
-        lock (_sincronizacao)
+        var resultado = new List<Questao>();
+
+        foreach (var questao in _questoes)
         {
-            return _questoes
-                .Where(questao => string.Equals(
-                    questao.Disciplina,
-                    disciplinaFiltro,
-                    StringComparison.OrdinalIgnoreCase))
-                .Where(questao =>
-                    conteudoFiltro is null ||
-                    string.Equals(
-                        questao.Conteudo,
-                        conteudoFiltro,
-                        StringComparison.OrdinalIgnoreCase))
-                .OrderBy(questao => questao.Id)
-                .ToList()
-                .AsReadOnly();
+            var disciplinaCorresponde = string.Equals(
+                questao.Disciplina,
+                disciplinaFiltro,
+                StringComparison.OrdinalIgnoreCase);
+
+            var conteudoCorresponde = conteudoFiltro is null ||
+                string.Equals(
+                    questao.Conteudo,
+                    conteudoFiltro,
+                    StringComparison.OrdinalIgnoreCase);
+
+            if (disciplinaCorresponde && conteudoCorresponde)
+            {
+                resultado.Add(questao);
+            }
         }
+
+        resultado.Sort((primeira, segunda) => primeira.Id.CompareTo(segunda.Id));
+
+        return resultado.AsReadOnly();
     }
 
     public IReadOnlyList<Questao> Filtrar(
-    string disciplina,
-    IReadOnlyList<string> conteudos)
+        string disciplina,
+        IReadOnlyList<string> conteudos)
     {
         if (string.IsNullOrWhiteSpace(disciplina))
         {
@@ -103,32 +111,41 @@ public class RepositorioQuestoesEmMemoria : IRepositorioQuestoes
                 nameof(conteudos));
         }
 
-        if (conteudos.Any(conteudo =>
-            string.IsNullOrWhiteSpace(conteudo)))
+        var conteudosFiltro = new HashSet<string>(
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var conteudo in conteudos)
         {
-            throw new ArgumentException(
-                "Os conteúdos não podem ser nulos ou vazios.",
-                nameof(conteudos));
+            if (string.IsNullOrWhiteSpace(conteudo))
+            {
+                throw new ArgumentException(
+                    "Os conteúdos não podem ser nulos ou vazios.",
+                    nameof(conteudos));
+            }
+
+            conteudosFiltro.Add(conteudo.Trim());
         }
 
         var disciplinaFiltro = disciplina.Trim();
 
-        var conteudosFiltro = conteudos
-            .Select(conteudo => conteudo.Trim())
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var resultado = new List<Questao>();
 
-        lock (_sincronizacao)
+        foreach (var questao in _questoes)
         {
-            return _questoes
-                .Where(questao => string.Equals(
-                    questao.Disciplina,
-                    disciplinaFiltro,
-                    StringComparison.OrdinalIgnoreCase))
-                .Where(questao =>
-                    conteudosFiltro.Contains(questao.Conteudo))
-                .OrderBy(questao => questao.Id)
-                .ToList()
-                .AsReadOnly();
+            var disciplinaCorresponde = string.Equals(
+                questao.Disciplina,
+                disciplinaFiltro,
+                StringComparison.OrdinalIgnoreCase);
+
+            if (disciplinaCorresponde &&
+                conteudosFiltro.Contains(questao.Conteudo))
+            {
+                resultado.Add(questao);
+            }
         }
+
+        resultado.Sort((primeira, segunda) => primeira.Id.CompareTo(segunda.Id));
+
+        return resultado.AsReadOnly();
     }
 }

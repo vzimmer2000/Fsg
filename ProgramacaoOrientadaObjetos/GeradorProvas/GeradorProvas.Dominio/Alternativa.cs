@@ -7,11 +7,12 @@ public class Alternativa
 
     public Alternativa(string texto, bool correta)
     {
+
         if (string.IsNullOrWhiteSpace(texto))
         {
-            throw new ArgumentException(
-                "O texto da alternativa não pode estar em branco",
-                nameof(texto));
+            throw new RegraNegocioException(
+                "O texto da alternativa não pode estar em branco"
+                );
         }
 
         Texto = texto.Trim();

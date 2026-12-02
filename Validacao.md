@@ -1,4 +1,4 @@
-# CHECKLIST DO DOCMENTO EM PDF
+ # CHECKLIST DO DOCMENTO EM PDF
 
 ## 2-REQUISITOS FUNCIONAIS
 
@@ -94,7 +94,7 @@
   - QuestoesController
 - Program.cs
 
-## Requisitos técnicos - TODOS FORAM ATENDIDOS
+## Requisitos técnicos 
 
 - .NET 10 ( net10.0 ), C# 14, ASP.NET Core com controllers.
 - Questões e provas guardadas em memória (listas dentro dos repositórios). Não é preciso banco de
